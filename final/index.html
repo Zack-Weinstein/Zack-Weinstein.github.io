@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enter Your Phone Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;family=DM+Sans:wght@400;600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -244,11 +247,15 @@
 
         <div class="picker">
           <p id="picked-place" class="hint">Nothing picked yet.</p>
-          <label for="code-select">Area code</label>
-          <select id="code-select">
-            <option value="">Click the map first</option>
-          </select>
-          <button type="button" id="submit-area">Submit</button>
+
+          <div id="code-question" hidden>
+            <p>Is this your area code?</p>
+            <p id="code-guess" class="big-number">___</p>
+            <div class="button-row">
+              <button type="button" id="code-yes">Yes</button>
+              <button type="button" id="code-no">No</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -257,7 +264,7 @@
       <h2>Next three digits</h2>
       <p>Is the middle part of your number higher or lower than this?</p>
 
-      <p id="guess" class="big-number">500</p>
+      <p id="guess" class="big-number">___</p>
 
       <div class="button-row">
         <button type="button" id="lower">Lower</button>
@@ -271,6 +278,7 @@
     <section id="step3" hidden>
       <h2>Last four digits</h2>
       <p>Type two numbers that add up to your last four digits.</p>
+      <p class="timer">Time left: <span id="time-left">20</span> seconds</p>
 
       <div class="sum-row">
         <div class="field">
@@ -288,11 +296,21 @@
       <button type="button" id="submit-last">Submit</button>
     </section>
 
+    <section id="lost" hidden>
+      <h2>Too slow!</h2>
+      <p>You ran out of time, so you have to start over.</p>
+      <button type="button" id="try-again">Start over</button>
+    </section>
+
     <section id="done" hidden>
-      <h2>Thanks!</h2>
+      <h2>Is this right?</h2>
       <p>We have your number as:</p>
       <p class="big-number">(<span id="out-area">___</span>) <span id="out-middle">___</span>-<span id="out-last">____</span></p>
-      <button type="button" id="start-over">That's wrong, start over</button>
+      <div id="final-buttons" class="button-row">
+        <button type="button" id="submit-final">Submit</button>
+        <button type="button" id="start-over">That's wrong, start over</button>
+      </div>
+      <p id="submitted-message" class="submitted" hidden>Submitted! Thanks, we got your number.</p>
     </section>
   </main>
 
